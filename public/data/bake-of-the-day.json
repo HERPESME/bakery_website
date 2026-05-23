@@ -1,0 +1,8 @@
+{
+  "_comment": "Edit this file to update the 'Today's bake' ribbon shown sitewide. No deploy or build needed — it's fetched on page load. Set `enabled: false` to hide the ribbon entirely.",
+  "enabled": true,
+  "label": "Today's bake",
+  "name": "Walnut Sourdough",
+  "note": "From the 4 AM batch — out by 2 PM",
+  "href": "https://wa.me/918045671230?text=Hi%20Keithston%2C%20I%27d%20like%20to%20reserve%20today%27s%20Walnut%20Sourdough."
+}

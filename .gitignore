@@ -1,0 +1,14 @@
+node_modules
+dist
+.vite
+.DS_Store
+
+# Local env (Firebase config etc.) — committed counterpart is .env.example
+.env
+.env.local
+.env.*.local
+
+# Firebase artifacts
+.firebase
+firebase-debug.log
+.firebase/

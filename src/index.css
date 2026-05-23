@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  color: #1a1614;
+  background: #ffffff;
+}
+
+/* Paper grain — gives cream / white surfaces a subtle handmade texture
+   instead of vinyl-flat colour. SVG turbulence inlined as a data URI
+   so it ships zero extra requests. */
+.bg-paper {
+  position: relative;
+  isolation: isolate;
+}
+.bg-paper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.06;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.10 0 0 0 0 0.08 0 0 0 0 0.06 0 0 0 0.7 0'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>");
+  background-size: 240px 240px;
+}
+.bg-paper > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Steam wisp — soft white radial gradient that drifts upward and dissipates.
+   Used over hot bread/croissants in product cards. */
+.steam-wisp {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.85),
+    rgba(255, 255, 255, 0) 65%
+  );
+}
+
+/* Placeholder image — used until real assets are dropped in. */
+.img-placeholder {
+  background-color: #2a2421;
+  background-image:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.04) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(255, 255, 255, 0.04) 25%, transparent 25%),
+    linear-gradient(45deg, rgba(255, 255, 255, 0.04) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(255, 255, 255, 0.04) 25%, transparent 25%);
+  background-size: 24px 24px;
+  background-position: 12px 0, 12px 0, 0 0, 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.img-placeholder.light {
+  background-color: #ece4d8;
+  color: rgba(0, 0, 0, 0.4);
+}
